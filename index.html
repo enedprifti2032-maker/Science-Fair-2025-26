@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrasonic Levitator</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#0b1020,#1c2942);
+    color:white;
+    line-height:1.6;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{
+    font-size:3rem;
+    color:#00d9ff;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    background:rgba(255,255,255,0.1);
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#00d9ff;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+}
+
+.levitation-area{
+    position:relative;
+    width:250px;
+    height:400px;
+}
+
+/* TRANSDUCERS */
+.transducer{
+    width:200px;
+    height:30px;
+    background:#444;
+    border:3px solid #00d9ff;
+    border-radius:10px;
+    position:absolute;
+    left:25px;
+    box-shadow:0 0 15px #00d9ff;
+}
+
+.top{ top:0; }
+.bottom{ bottom:0; }
+
+/* PARTICLE */
+.particle{
+    width:30px;
+    height:30px;
+    background:#00d9ff;
+    border-radius:50%;
+    position:absolute;
+    left:110px;
+    top:180px;
+    box-shadow:0 0 20px #00d9ff;
+    animation:float 2s ease-in-out infinite;
+}
+
+/* WAVES */
+.wave{
+    position:absolute;
+    width:180px;
+    height:4px;
+    background:rgba(0,217,255,0.4);
+    left:35px;
+    border-radius:10px;
+    animation:pulse 2s infinite;
+}
+
+.wave1{ top:80px; }
+.wave2{ top:130px; }
+.wave3{ top:180px; }
+.wave4{ top:230px; }
+.wave5{ top:280px; }
+
+@keyframes pulse{
+    0%{ transform:scaleX(0.7); opacity:0.2; }
+    50%{ transform:scaleX(1); opacity:1; }
+    100%{ transform:scaleX(0.7); opacity:0.2; }
+}
+
+@keyframes float{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-20px); }
+    100%{ transform:translateY(0px); }
+}
+
+/* CARDS */
+.card{
+    background:rgba(255,255,255,0.08);
+    margin:30px auto;
+    padding:25px;
+    border-radius:15px;
+    width:85%;
+    max-width:850px;
+    backdrop-filter:blur(5px);
+}
+
+.card h2{
+    color:#00d9ff;
+    margin-bottom:15px;
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    background:#00d9ff;
+    color:black;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* center button */
+#demo button{
+    display:block;
+    margin:15px auto;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+    background:rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Ultrasonic Levitator</h1>
+    <p>Using sound waves to make objects float in mid-air</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#demo">Demo</a>
+    <a href="#how">How It Works</a>
+</nav>
+
+<!-- 🔥 ANIMATION FIRST -->
+<section class="hero">
+    <div class="levitation-area">
+
+        <div class="transducer top"></div>
+
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+        <div class="wave wave4"></div>
+        <div class="wave wave5"></div>
+
+        <div class="particle" id="particle"></div>
+
+        <div class="transducer bottom"></div>
+
+    </div>
+</section>
+
+<!-- ✅ DEMO NOW DIRECTLY UNDER ANIMATION -->
+<section id="demo" class="card">
+    <h2>Interactive Demo</h2>
+
+    <button id="powerBtn">Increase Power</button>
+
+    <p>Click the button to increase the power.</p>
+
+    <h3 id="powerText">Power Level: 0%</h3>
+</section>
+
+<section id="about" class="card">
+    <h2>What is an Ultrasonic Levitator?</h2>
+    <p>An ultrasonic levitator uses high-frequency ultrasonic sound waves to suspend lightweight objects in the air without any physical contact.</p>
+</section>
+
+<section id="how" class="card">
+    <h2>How Does It Work?</h2>
+    <ul>
+        <li>Two ultrasonic transmitters are placed facing each other at a fixed distance</li>
+        <li>They emit high-frequency sound waves that travel through the air and interact with each other</li>
+        <li>When the waves overlap, they form a pattern called standing waves with points of high and low pressure</li>
+        <li>Small, lightweight objects become trapped in the stable low-pressure regions called nodes</li>
+        <li>At these nodes, the force of the sound waves balances gravity, allowing the object to float in mid-air</li>
+    </ul>
+</section>
+
+<footer>
+    <p>Science Fair 2025-2026 © All rights Reserved<br>
+    By: Ened, Eren, Sammy, Stefan</p>
+</footer>
+
+<script>
+
+let power = 0;
+const button = document.getElementById("powerBtn");
+const powerText = document.getElementById("powerText");
+const particle = document.getElementById("particle");
+
+button.addEventListener("click", () => {
+    power = (power < 100) ? power + 10 : 0;
+    powerText.textContent = "Power Level: " + power + "%";
+    particle.style.top = (180 - power) + "px";
+});
+
+</script>
+
+</body>
+</html>
